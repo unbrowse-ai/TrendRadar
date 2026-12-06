@@ -204,14 +204,10 @@ class RSSParser:
         Returns:
             解析后的条目列表
         """
-        import requests
+        from trendradar.crawler import unbrowse_client
 
-        response = requests.get(url, timeout=timeout, headers={
-            "User-Agent": "TrendRadar/2.0 RSS Reader"
-        })
-        response.raise_for_status()
-
-        return self.parse(response.text, url)
+        content = unbrowse_client.fetch_raw_text(url, goal="Fetch RSS feed content", timeout=timeout)
+        return self.parse(content, url)
 
     def _parse_entry(self, entry: Any) -> Optional[ParsedRSSItem]:
         """解析单个条目"""

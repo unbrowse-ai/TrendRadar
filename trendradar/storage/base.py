@@ -183,7 +183,7 @@ class SearchItem:
     topic_name: str = ""                # 搜索主题名称
     url: str = ""                       # 原文链接
     query: str = ""                     # 命中的搜索词
-    provider: str = "deepseek"          # 搜索引擎名称
+    provider: str = "unbrowse"          # 搜索引擎名称
     snippet: str = ""                   # 短摘要（列表/卡片展示）
     summary: str = ""                   # 长摘要（AI 分析用）
     content: str = ""                   # 完整正文 Markdown（可选）
