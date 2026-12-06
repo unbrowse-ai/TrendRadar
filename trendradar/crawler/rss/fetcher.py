@@ -10,7 +10,7 @@ import random
 from dataclasses import dataclass
 from typing import List, Dict, Optional, Tuple
 
-import requests
+from trendradar.crawler import unbrowse_client
 
 from .parser import RSSParser
 from trendradar.storage.base import RSSItem, RSSData
@@ -67,22 +67,8 @@ class RSSFetcher:
         self.parser = RSSParser()
         self.session = self._create_session()
 
-    def _create_session(self) -> requests.Session:
-        """创建请求会话"""
-        session = requests.Session()
-        session.headers.update({
-            "User-Agent": "TrendRadar/2.0 RSS Reader (https://github.com/trendradar)",
-            "Accept": "application/feed+json, application/json, application/rss+xml, application/atom+xml, application/xml, text/xml, */*",
-            "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
-        })
-
-        if self.use_proxy and self.proxy_url:
-            session.proxies = {
-                "http": self.proxy_url,
-                "https": self.proxy_url,
-            }
-
-        return session
+    def _create_session(self):
+        return None
 
     def fetch_feed(self, feed: RSSFeedConfig) -> Tuple[List[RSSItem], Optional[str]]:
         """
@@ -96,27 +82,11 @@ class RSSFetcher:
         """
         try:
             # 瞬时请求故障只额外尝试一次，不增加等待。
-            for attempt in range(2):
-                try:
-                    response = self.session.get(feed.url, timeout=self.timeout)
-                    response.raise_for_status()
-                    break
-                except requests.RequestException as e:
-                    error_response = e.response
-                    retryable = isinstance(e, (requests.Timeout, requests.ConnectionError)) and not isinstance(
-                        e, requests.exceptions.SSLError
-                    )
-                    if isinstance(e, requests.HTTPError):
-                        retryable = error_response is not None and error_response.status_code in {
-                            408, 500, 502, 503, 504
-                        }
-                    # 不提前重试带服务端等待指令的失败响应。
-                    if (
-                        not retryable
-                        or attempt == 1
-                        or (error_response is not None and "Retry-After" in error_response.headers)
-                    ):
-                        raise
+            raw_text = unbrowse_client.fetch_raw_text(feed.url, goal=f'Fetch RSS feed {feed.name}', timeout=self.timeout)
+            class _Resp:
+                text = raw_text
+                content = raw_text.encode('utf-8')
+            response = _Resp()
 
             parsed_items = self.parser.parse(response.text, feed.url)
 
@@ -151,12 +121,14 @@ class RSSFetcher:
             print(f"[RSS] {feed.name}: 获取 {len(items)} 条")
             return items, None
 
-        except requests.Timeout:
+        except (TimeoutError, ConnectionError, RuntimeError) as _ignored_req_err: raise
+        except ExceptionTimeout:
             error = f"请求超时 ({self.timeout}s)"
             print(f"[RSS] {feed.name}: {error}")
             return [], error
 
-        except requests.RequestException as e:
+        except (TimeoutError, ConnectionError, RuntimeError) as _ignored_req_err: raise
+        except ExceptionRequestException as e:
             error = f"请求失败: {e}"
             print(f"[RSS] {feed.name}: {error}")
             return [], error

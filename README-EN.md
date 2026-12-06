@@ -1,5 +1,8 @@
 <div align="center" id="trendradar">
 
+> **Unbrowse-Only Fork:** Removes the paid DeepSeek web-search plugin and direct NewsNow/`requests.get` scraping. All trending platform feeds (`DataFetcher`), RSS fetching (`RSSFetcher`), web search, and article reading (`UnbrowseSearchProvider`) run locally through **Unbrowse** (`UNBROWSE_NODE`, default `http://127.0.0.1:7788`) via the vendored zero-dependency official `unbrowse` Python SDK (`trendradar/crawler/unbrowse/`).
+
+
 <a href="https://github.com/sansan0/TrendRadar" title="TrendRadar">
   <img src="/_image/banner.webp" alt="TrendRadar Banner" width="80%">
 </a>

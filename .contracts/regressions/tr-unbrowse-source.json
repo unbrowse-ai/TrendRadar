@@ -1,0 +1,17 @@
+{
+  "claim": "DeepSeek search provider and raw NewsNow/requests scrapers removed; official unbrowse SDK vendored",
+  "test": [
+    "python3.12",
+    ".contracts/regressions/check_unbrowse_only.py"
+  ],
+  "inputs": [
+    "trendradar/crawler/**"
+  ],
+  "role": "source",
+  "against": "5405a3d4",
+  "qualified": {
+    "at": "2026-12-06T14:57:21.974498+00:00",
+    "by": "pre-work",
+    "exit": 1
+  }
+}

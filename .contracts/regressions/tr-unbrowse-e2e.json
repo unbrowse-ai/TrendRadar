@@ -1,0 +1,17 @@
+{
+  "claim": "TrendRadar DataFetcher, UnbrowseSearchProvider.search, and fetch_page verified live against local unbrowse-node",
+  "test": [
+    "python3.12",
+    ".contracts/regressions/check_live_e2e.py"
+  ],
+  "on": [
+    "contract.tick"
+  ],
+  "role": "execution",
+  "against": "5405a3d4",
+  "qualified": {
+    "at": "2026-12-06T14:57:22.399841+00:00",
+    "by": "pre-work",
+    "exit": 1
+  }
+}

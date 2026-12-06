@@ -13,7 +13,7 @@ from trendradar.crawler.search.base import (
 )
 from trendradar.crawler.search.fetcher import WebSearchFetcher
 from trendradar.crawler.search.providers import (
-    DeepSeekSearchProvider,
+    UnbrowseSearchProvider,
     create_provider,
     create_search_provider_from_config,
     list_providers,
@@ -33,7 +33,7 @@ __all__ = [
     "FetchedPage",
     "BaseSearchProvider",
     # 引擎插件与注册中心
-    "DeepSeekSearchProvider",
+    "UnbrowseSearchProvider",
     "register_provider",
     "list_providers",
     "create_provider",

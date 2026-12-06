@@ -168,7 +168,7 @@ class ArticleReaderTools:
                     "provider": "deepseek",
                     "suggestion": (
                         "请在 .env 或环境变量中设置 WEB_SEARCH_API_KEY / DEEPSEEK_API_KEY / AI_API_KEY，"
-                        "或在 config/config.yaml 的 web_search.providers.deepseek.api_key 中填写；"
+                        "或在 config/config.yaml 的 UNBROWSE_NODE / UNBROWSE_AGENT_TOKEN 中填写；"
                         "也可改用 provider='jina' 使用免费的 Jina Reader"
                     ),
                 },
